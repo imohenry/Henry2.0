@@ -298,7 +298,7 @@ h1, h2, h3, h4, .brand {
 }
 
 .work-card.featured::after {
-  content: "Biggest build yet";
+  content: "Gamdom flagship";
   position: absolute;
   z-index: 3;
   top: 1.4rem;
@@ -343,6 +343,37 @@ h1, h2, h3, h4, .brand {
 }
 
 .work-card.featured .work-tag { color: var(--sky); }
+
+.work-card.featured.personal-product {
+  border-color: rgba(255, 126, 74, .55);
+  box-shadow: 0 34px 80px -40px rgba(255, 92, 40, .72);
+}
+
+.work-card.featured.personal-product::before {
+  background: linear-gradient(90deg, #ff6738, #ff9a67, var(--sun));
+}
+
+.work-card.featured.personal-product::after {
+  content: "Personal product";
+  background: #ff8757;
+}
+
+.work-card.featured.personal-product .work-thumb img {
+  object-position: center top;
+}
+
+.work-card.featured.personal-product .work-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.work-card.featured.personal-product .work-body {
+  background: radial-gradient(circle at 100% 0, rgba(255, 103, 56, .24), transparent 48%), #0d0c0a;
+}
+
+.work-card.featured.personal-product .featured-kicker,
+.work-card.featured.personal-product .work-tag {
+  color: #ff9a67;
+}
 
 .featured-kicker {
   color: var(--mint);
