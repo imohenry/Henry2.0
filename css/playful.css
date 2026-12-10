@@ -283,7 +283,7 @@ h1, h2, h3, h4, .brand {
 .work-card.hidden { display: none; }
 
 .work-card.featured {
-  grid-column: 1 / -1;
+  grid-column: span 6;
   display: grid;
   grid-template-columns: 1fr;
   min-height: 0;
@@ -436,7 +436,7 @@ h1, h2, h3, h4, .brand {
 
 .modal { z-index: 1000; padding: 1.25rem; }
 .modal-backdrop { background: rgba(14, 16, 28, .82); backdrop-filter: blur(10px); }
-.modal-card { max-width: 820px; overflow: hidden; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 35px 100px rgba(0, 0, 0, .35); }
+.modal-card { max-width: 820px; max-height: 90svh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 35px 100px rgba(0, 0, 0, .35); }
 .modal-card img { width: 100%; max-height: 60vh; object-fit: cover; }
 .modal-body { padding: clamp(1.25rem, 4vw, 2rem); }
 .modal-body h3 { margin: 0 0 .75rem; color: var(--ink); font: 700 clamp(1.2rem, 3vw, 1.75rem)/1.2 var(--display); }
@@ -499,6 +499,7 @@ h1, h2, h3, h4, .brand {
   .hero-stickers { position: relative; inset: auto; width: 100%; min-height: 12rem; margin-top: 3rem; opacity: 1; }
   .filters { top: 5.25rem; margin-inline: 0; border-radius: 16px; }
   .work-card, .gallery-item { grid-column: 1 / -1; }
+  .work-card.featured { grid-column: 1 / -1; }
   .work-card.featured .work-thumb { aspect-ratio: 3 / 1; }
   .work-card.featured .work-body { min-height: 0; padding: 1.6rem 1.35rem 1.8rem; }
   .work-card.featured::after { top: 1rem; right: 1rem; font-size: .7rem; }
