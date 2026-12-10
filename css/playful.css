@@ -284,6 +284,7 @@ h1, h2, h3, h4, .brand {
 
 .work-card.featured {
   grid-column: span 6;
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr;
   min-height: 0;
@@ -324,6 +325,7 @@ h1, h2, h3, h4, .brand {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
   min-height: 18rem;
   padding: clamp(2rem, 5vw, 3.5rem);
   color: #fff;
@@ -333,16 +335,18 @@ h1, h2, h3, h4, .brand {
 .work-card.featured .work-body h3 {
   margin: .65rem 0 1rem;
   color: #fff;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  overflow-wrap: anywhere;
 }
 
 .work-card.featured .work-body p {
   margin: 0 0 1.5rem;
   color: #cbd8f8;
   font-size: 1.08rem;
+  overflow-wrap: anywhere;
 }
 
-.work-card.featured .work-tag { color: var(--sky); }
+.work-card.featured .work-tag { color: var(--sky); overflow-wrap: anywhere; }
 
 .work-card.featured.personal-product {
   border-color: rgba(255, 126, 74, .55);
@@ -500,6 +504,7 @@ h1, h2, h3, h4, .brand {
   .filters { top: 5.25rem; margin-inline: 0; border-radius: 16px; }
   .work-card, .gallery-item { grid-column: 1 / -1; }
   .work-card.featured { grid-column: 1 / -1; }
+  .work-card.featured .work-body h3 { font-size: clamp(1.8rem, 8vw, 3rem); }
   .work-card.featured .work-thumb { aspect-ratio: 3 / 1; }
   .work-card.featured .work-body { min-height: 0; padding: 1.6rem 1.35rem 1.8rem; }
   .work-card.featured::after { top: 1rem; right: 1rem; font-size: .7rem; }
