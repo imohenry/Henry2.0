@@ -40,29 +40,6 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{width:min(1180px,100%);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
 
-/* ---------- hero: the toy ---------- */
-.hero{position:relative;background:var(--cobalt);color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.25rem}
-.logo{font:800 1rem var(--display);text-decoration:none;letter-spacing:-.01em}
-.bar nav{display:flex;gap:1.5rem;font-weight:700}
-.bar nav a{text-decoration:none}
-.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.headline{padding-top:clamp(1.5rem,6vh,4rem);position:relative;z-index:1;pointer-events:none}
-.headline h1{font:800 clamp(2.75rem,8.5vw,7.5rem)/.95 var(--display);letter-spacing:-.035em;margin:0;max-width:11ch}
-.headline p{font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.45;max-width:36ch;margin:1.25rem 0 0;color:#E4E8FF}
-.stage{position:relative;flex:1;min-height:300px}
-.tile{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.5rem;font:700 clamp(1rem,1.7vw,1.45rem)/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border-radius:14px;box-shadow:0 3px 0 rgba(10,16,70,.35);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;white-space:nowrap;will-change:transform}
-.tile.grab{cursor:grabbing;box-shadow:0 14px 24px rgba(10,16,70,.35)}
-.tile.big{font-size:clamp(1.3rem,3vw,2.6rem);padding:1.2rem 1.9rem;border-radius:20px}
-.tile.pill{border-radius:999px}
-.t-sun{background:var(--sun)}.t-pink{background:var(--pink)}.t-mint{background:var(--mint)}.t-sky{background:var(--sky)}
-.t-ink{background:#1C1D26;color:#fff}
-.tile small{font:400 .8em var(--body)}
-.stage-controls{display:flex;justify-content:flex-end;gap:1rem;align-items:center;padding:1rem 0 1.5rem;border-top:2px solid rgba(255,255,255,.35);font-size:.95rem;color:#E4E8FF}
-.stage-wrap{position:relative;flex:1;display:flex;flex-direction:column}
-.reset{font:700 .9rem var(--body);background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:.5rem 1rem;cursor:pointer}
-.reset:hover{background:#fff;color:var(--cobalt)}
-
 /* ---------- sections ---------- */
 section{padding:clamp(4rem,9vw,7rem) 0}
 h2{font:800 clamp(2rem,4.5vw,3.5rem)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 1rem;max-width:18ch}
@@ -161,19 +138,16 @@ footer nav{display:flex;gap:1.25rem}
   .photo .badge{left:.75rem}
   .mailbody{grid-template-columns:1fr}
   .list{border-right:0;border-bottom:1px solid var(--line)}
-  .stage-controls{justify-content:space-between}
-  .tile.opt{display:none}
-  .tile{padding:.7rem 1rem;font-size:.95rem}
-  .tile.big{font-size:1.2rem;padding:.9rem 1.3rem}
-  .stage{min-height:340px}
+
 }
 </style>
+<link rel="stylesheet" href="css/hero.css">
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap bar">
-    <a class="logo" href="#">Henry Imoh</a>
+    <a class="logo" href="#"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1V39M1 20H39M6 6L34 34M6 34L34 6" stroke="#ffdb41" stroke-width="7"/></svg>Henry Imoh</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
       <a class="opt" href="#about">About</a>
@@ -185,31 +159,57 @@ footer nav{display:flex;gap:1.25rem}
   </div>
 
   <div class="wrap headline">
-    <h1>Hi, I'm Henry.</h1>
-    <p>I build web experiences, write about how they work, and make HTML emails that survive Outlook.</p>
+    <h1>Hi, I'm <span>Henry<svg viewBox="0 0 400 28" aria-hidden="true"><path d="M5 22Q135 -3 393 10Q174 9 5 26Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg></span><b>.</b></h1>
+    <p>I build web experiences, write about how they work,<br> and make HTML emails that survive Outlook.</p>
   </div>
 
+  <div class="wrap hunt" hidden>
+    <div class="score"><span id="count"></span><meter min="0" max="5" value="0" aria-label="Stickers found"></meter><span id="time"></span></div>
+    <div role="status" aria-atomic="true">
+      <strong id="clue"></strong>
+      <div id="feedback"></div>
+    </div>
+  </div>
   <div class="wrap stage-wrap">
     <div class="stage" id="stage" aria-hidden="true">
-      <div class="tile big t-sun">React</div>
-      <div class="tile pill">Next.js</div>
-      <div class="tile t-mint">TypeScript</div>
-      <div class="tile opt pill t-pink">Astro</div>
-      <div class="tile t-sky">Tailwind CSS</div>
-      <div class="tile big t-ink">HTML email</div>
-      <div class="tile opt pill t-sun">Node.js</div>
-      <div class="tile opt">Contentful</div>
-      <div class="tile pill t-mint">SEO</div>
-      <div class="tile opt t-pink">Figma</div>
-      <div class="tile big">Lots of articles</div>
-      <div class="tile pill t-sky">6.5 ft tall</div>
-      <div class="tile t-mint">Wildlife photos</div>
-      <div class="tile pill t-pink">Anime</div>
-      <div class="tile t-sun">Lagos</div>
+      <div class="hint">Throw me!
+        <svg viewBox="0 0 72 60"><path d="M3 4C61 -2 55 40 34 28S69 4 61 55m-10 -12 10 13 9 -15"/></svg>
+      </div>
+      <svg class="spark" viewBox="0 0 60 60"><path d="M22 4Q21 25 3 29Q21 29 24 53Q25 31 43 28Q24 26 22 4ZM48 3V19M40 11H56"/></svg>
+      <svg class="swoop" viewBox="0 0 100 50"><path d="M3 38Q2 4 19 25T41 19T62 17T84 9L96 21"/></svg>
+      <div class="tile art sun" style="--x:8%;--y:29%;--r:-12deg;--mx:16%;--my:17%">
+        <svg viewBox="0 0 150 150"><path fill="#ffdb41" d="M75 4 87 25 109 12 110 37 136 36 125 59 147 71 126 85 139 107 113 109 115 135 91 124 78 147 65 125 42 139 40 113 14 115 25 91 3 79 24 65 10 43 36 41 34 15 58 26Z"/>
+        <g fill="currentColor" stroke="none"><ellipse cx="61" cy="64" rx="5" ry="11"/><ellipse cx="88" cy="64" rx="5" ry="11"/></g><path d="M49 85Q74 119 101 84M45 88l8 -6m44 -1 8 6"/></svg>
+      </div>
+      <div class="tile react" style="--x:28%;--y:25%;--r:-9deg;--mx:57%;--my:16%">
+        <svg viewBox="-26 -26 52 52"><circle r="4" fill="currentColor"/><ellipse rx="24" ry="9"/><ellipse rx="24" ry="9" transform="rotate(60)"/><ellipse rx="24" ry="9" transform="rotate(-60)"/></svg>React
+      </div>
+      <div class="tile next" style="--x:50%;--y:42%;--r:5deg;--mx:24%;--my:40%">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="currentColor" stroke="none"/><path stroke="white" d="M13 28V12L30 36M27 12V24"/></svg>Next.js
+      </div>
+      <div class="tile ts" style="--x:72%;--y:23%;--r:-6deg;--mx:73%;--my:39%"><strong>TS</strong>TypeScript</div>
+      <div class="tile art heart" style="--x:92%;--y:32%;--r:12deg;--mx:84%;--my:86%">
+        <svg viewBox="0 0 114 98"><path fill="#ff77ab" d="M4 21H14V11H24V4H44V11H52V21H62V11H70V4H90V11H100V21H110V45H100V55H90V65H80V75H70V85H62V94H52V85H44V75H34V65H24V55H14V45H4Z"/><path stroke="white" stroke-width="7" stroke-linecap="square" d="M23 33V24H33"/></svg>
+      </div>
+      <div class="tile lagos" style="--x:14%;--y:74%;--r:7deg;--mx:20%;--my:63%">
+        <svg viewBox="0 0 32 36"><path d="M16 33S4 21 4 14a12 12 0 1 1 24 0C28 21 16 33 16 33Z"/><circle cx="16" cy="14" r="4"/></svg>Lagos
+      </div>
+      <div class="tile email" style="--x:37%;--y:78%;--r:-5deg;--mx:68%;--my:62%">
+        <svg viewBox="0 0 36 32"><rect x="2" y="4" width="32" height="24" rx="4"/><path d="M4 7 18 18 32 7"/></svg>HTML email
+      </div>
+      <div class="tile photos" style="--x:65%;--y:76%;--r:8deg;--mx:35%;--my:86%">
+        <svg viewBox="0 0 38 34"><path d="M6 8H11L14 3H24L27 8H32Q36 8 36 12V26Q36 30 32 30H6Q2 30 2 26V12Q2 8 6 8Z"/><circle cx="19" cy="19" r="7"/></svg>Wildlife photos
+      </div>
+      <div class="tile writing" style="--x:88%;--y:73%;--r:-8deg;--mx:84%;--my:12%">
+        <svg viewBox="0 0 36 36"><path d="M4 32 6 23 25 4Q27 2 29 4L32 7Q34 9 32 11L13 30Z M21 8 28 15 M6 23 13 30"/></svg>Writing
+      </div>
     </div>
     <div class="stage-controls">
-      <span>Grab a tile and throw it.</span>
-      <button class="reset" id="reset" type="button">Drop them again</button>
+      <a href="#work">View work <svg viewBox="0 0 24 24"><path d="M12 3V21M4 13 12 21 20 13"/></svg></a>
+      <button id="hunt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6Z M6 12h5M8.5 9.5v5M15 13h.1M18 10h.1"/></svg><span>Play sticker hunt</span></button>
+      <button id="exit-hunt" type="button" hidden>Exit game</button>
+      <button id="gravity" type="button" aria-pressed="false"><span>Gravity</span> <i></i></button>
+      <button id="reset" type="button"><svg viewBox="0 0 24 24"><path d="M3 6H6C12 6 12 18 18 18H21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21M18 3 21 6 18 9M18 15 21 18 18 21"/></svg><span>Shuffle</span></button>
     </div>
   </div>
   <p class="sr">Skills: React, Next.js, TypeScript, Astro, Tailwind CSS, HTML email, Node.js, Contentful, SEO and Figma. I've written more than 150 technical articles, I photograph wildlife, and I'm based in Lagos.</p>
@@ -449,125 +449,8 @@ footer nav{display:flex;gap:1.25rem}
   </div>
 </footer>
 
+<script src="js/hero.js"></script>
 <script>
-/* ---------- tile physics ---------- */
-(function(){
-  var stage = document.getElementById('stage');
-  var els = Array.prototype.slice.call(stage.querySelectorAll('.tile')).filter(function(el){ return el.offsetParent !== null; });
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0, H = 0, top = 0, bodies = [], drag = null, still = 0, running = false;
-  var G = 0.55;
-
-  function measure(){
-    W = stage.clientWidth; H = stage.clientHeight;
-    top = -stage.offsetTop + 10;
-    bodies.forEach(function(b){ b.w = b.el.offsetWidth; b.h = b.el.offsetHeight; });
-  }
-
-  function scatter(){
-    bodies.forEach(function(b, i){
-      b.x = Math.random() * Math.max(1, W - b.w);
-      b.y = top - b.h - i * 70 - Math.random() * 60;
-      b.vx = (Math.random() - .5) * 4; b.vy = 0;
-    });
-  }
-
-  function step(){
-    for (var i = 0; i < bodies.length; i++){
-      var b = bodies[i];
-      if (b === drag) continue;
-      b.vy += G; b.vx *= .995;
-      b.x += b.vx; b.y += b.vy;
-    }
-    for (var k = 0; k < 4; k++){
-      for (var i = 0; i < bodies.length; i++){
-        for (var j = i + 1; j < bodies.length; j++){
-          var a = bodies[i], c = bodies[j];
-          var dx = (a.x + a.w/2) - (c.x + c.w/2), dy = (a.y + a.h/2) - (c.y + c.h/2);
-          var ox = (a.w + c.w)/2 - Math.abs(dx), oy = (a.h + c.h)/2 - Math.abs(dy);
-          if (ox <= 0 || oy <= 0) continue;
-          var sa = a === drag ? 0 : c === drag ? 1 : .5, sc = a === drag ? 1 : c === drag ? 0 : .5;
-          if (ox < oy){
-            var s = dx < 0 ? -1 : 1;
-            a.x += s*ox*sa; c.x -= s*ox*sc;
-            if ((a.vx - c.vx) * s < 0){ var t = a.vx; a.vx = c.vx*.6; c.vx = t*.6; }
-          } else {
-            var s = dy < 0 ? -1 : 1;
-            a.y += s*oy*sa; c.y -= s*oy*sc;
-            if ((a.vy - c.vy) * s < 0){ var t = a.vy; a.vy = c.vy*.25; c.vy = t*.25; }
-            a.vx *= .9; c.vx *= .9;
-          }
-        }
-      }
-      bodies.forEach(bounds);
-    }
-  }
-
-  function bounds(b){
-    if (b.y + b.h > H){ b.y = H - b.h; b.vy = Math.abs(b.vy) > 2 ? -b.vy*.3 : 0; b.vx *= .85; }
-    if (b.y < top - 400) b.y = top - 400;
-    if (b.x < 0){ b.x = 0; b.vx = -b.vx*.5; }
-    if (b.x + b.w > W){ b.x = W - b.w; b.vx = -b.vx*.5; }
-  }
-
-  function render(){
-    bodies.forEach(function(b){
-      b.el.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px) rotate(' + b.r + 'deg)';
-    });
-  }
-
-  function loop(){
-    step(); render();
-    var moving = drag || bodies.some(function(b){ return Math.abs(b.vx) > .05 || Math.abs(b.vy) > .6; });
-    still = moving ? 0 : still + 1;
-    if (still > 90){ running = false; return; }
-    requestAnimationFrame(loop);
-  }
-  function wake(){ still = 0; if (!running){ running = true; requestAnimationFrame(loop); } }
-
-  function settleNow(){ for (var n = 0; n < 900; n++) step(); render(); }
-
-  bodies = els.map(function(el){ return { el: el, x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, r: (Math.random()*8 - 4).toFixed(1) }; });
-
-  function start(){
-    measure(); scatter();
-    if (reduce) settleNow(); else { render(); wake(); }
-  }
-
-  /* dragging */
-  var last = null;
-  els.forEach(function(el, i){
-    el.addEventListener('pointerdown', function(e){
-      var b = bodies[i], r = stage.getBoundingClientRect();
-      drag = b; b.ox = e.clientX - r.left - b.x; b.oy = e.clientY - r.top - b.y;
-      last = { x: e.clientX, y: e.clientY, t: performance.now() };
-      el.classList.add('grab'); el.setPointerCapture(e.pointerId); el.style.zIndex = 3; wake();
-    });
-    el.addEventListener('pointermove', function(e){
-      if (drag !== bodies[i]) return;
-      var b = drag, r = stage.getBoundingClientRect();
-      var nx = e.clientX - r.left - b.ox, ny = e.clientY - r.top - b.oy;
-      b.vx = nx - b.x; b.vy = ny - b.y; b.x = nx; b.y = ny; bounds(b);
-    });
-    function release(){
-      if (drag !== bodies[i]) return;
-      var max = reduce ? 0 : 28;
-      drag.vx = Math.max(-max, Math.min(max, drag.vx));
-      drag.vy = Math.max(-max, Math.min(max, drag.vy));
-      drag = null; el.classList.remove('grab'); el.style.zIndex = ''; wake();
-    }
-    el.addEventListener('pointerup', release);
-    el.addEventListener('pointercancel', release);
-  });
-
-  document.getElementById('reset').addEventListener('click', function(){
-    scatter(); if (reduce) settleNow(); else wake();
-  });
-  addEventListener('resize', function(){ measure(); bodies.forEach(bounds); render(); wake(); });
-
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else addEventListener('load', start);
-})();
-
 /* ---------- inbox ---------- */
 (function(){
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.msg'));
